@@ -5,21 +5,10 @@ This explains the easiest way to build your own GIS program based on DotSpatial.
 * Download the [DotSpatial dlls](https://ci.appveyor.com/api/projects/mogikanin/dotspatial/artifacts/Source/bin/Release.zip?branch=master).
 * Unzip the file.
 * Add the following dlls to your projects references:
-  * System.ComponentModel.Composition
+  * System.ComponentModel.Composition (might have to use nuget)
   * DotSpatial.Controls
   * DotSpatial.Data
   * DotSpatial.Symbology
-* Create a new Toolbox tab.
-  * Right-click on a toolbox.
-  * Select "Add Tab"
-  * Enter DsControls as name
-* Add the DotSpatial Controls into the Visual Studio Toolbox.
-  * Right-click on the DsControls toolbox
-  * Select "Choose Items"
-  * Browse to the unzipped DotSpatial.Controls.dll
-  * Add it
-* Select the AppManager and add it to your form.
-* Rename the added appManager1 to appManager.
 * Add the following code to your MainForm.cs:
 
 ```
@@ -31,21 +20,33 @@ namespace WindowsFormsApp1
     /// <summary>
     /// This is the main window of the DemoMap program.
     /// </summary>
-    public partial class Form1 : Form
+    public partial class MainForm: Form
     {
         [Export("Shell", typeof(ContainerControl))]
         private static ContainerControl shell;
 
+        private readonly DotSpatial.Controls.AppManager appManager1;
+
         /// <summary>
         /// Initializes a new instance of the <see cref="MainForm"/> class.
         /// </summary>
-        public Form1()
+        public MainForm()
         {
             InitializeComponent();
 
             if (DesignMode) return;
             shell = this;
-            appManager.LoadExtensions();
+
+            appManager1 = new DotSpatial.Controls.AppManager
+            {
+                DockManager = null,
+                HeaderControl = null,
+                Legend = null,
+                Map = null,
+                ProgressHandler = null
+            };
+
+            appManager1.LoadExtensions();
         }
     }
 }
